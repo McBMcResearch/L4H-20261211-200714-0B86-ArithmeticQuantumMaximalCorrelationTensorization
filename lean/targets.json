@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200714-0B86-ArithmeticQuantumMaximalCorrelationTensorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist finite-dimensional complex Hilbert spaces $A,B,A',B'$ and bipartite quantum states $\\rho_{AB}$ and $\\sigma_{A'B'}$ such that\n$$\n\\mu_{\\mathrm{AM}}(AA':BB')_{\\rho\\otimes\\sigma}\n\\ne\n\\max\\bigl\\{\\mu_{\\mathrm{AM}}(A:B)_\\rho,\\ \\mu_{\\mathrm{AM}}(A':B')_\\sigma\\bigr\\}?\n$$\nIn the product state, the first party holds $A\\otimes A'$ and the second holds $B\\otimes B'$.",
+          "title": "Arithmetic quantum maximal correlation tensorization conjecture",
+          "value": "The conjecture asks whether taking two independent bipartite states together can make their arithmetic maximal correlation differ from the larger of the two individual coefficients."
+        },
+        "zh": {
+          "statement": "是否存在有限维复希尔伯特空间 $A,B,A',B'$ 及双体量子态 $\\rho_{AB}$ 和 $\\sigma_{A'B'}$，使下式成立？\n$$\n\\mu_{\\mathrm{AM}}(AA':BB')_{\\rho\\otimes\\sigma}\n\\ne\n\\max\\bigl\\{\\mu_{\\mathrm{AM}}(A:B)_\\rho,\\ \\mu_{\\mathrm{AM}}(A':B')_\\sigma\\bigr\\}\n$$\n在张量积态中，第一方持有 $A\\otimes A'$，第二方持有 $B\\otimes B'$。",
+          "title": "算术量子最大相关系数的张量化猜想",
+          "value": "该猜想询问合并两份独立的双体量子态后，算术最大相关系数是否可能与两个因子系数中的较大值不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ian George",
+          "Marco Tomamichel"
+        ],
+        "locator": "Section Four, subsection C, page thirty, footnote eleven",
+        "path": "README.md",
+        "prior_credit": "Ian George and Marco Tomamichel posed the conjecture in the footnote. The same paper defines the arithmetic maximal correlation coefficient and proves tensorization for the linear coefficients from power functions, including the geometric coefficient.",
+        "revision": "78912b271ade1e6e0d80e46f2ae564d801eda2fd",
+        "sha256": "882df844fc58d5db79b2f8d8c5dfe6f0cfef7579ac11ccfa0cc6d5ade4eaf77c"
+      },
+      "state": "preparing",
+      "target_digest": "2b5f5e7cfeaf07b3b548a841ed54622fa09581469e797bc668f485bb6a0b04a7"
+    }
+  }
 }
