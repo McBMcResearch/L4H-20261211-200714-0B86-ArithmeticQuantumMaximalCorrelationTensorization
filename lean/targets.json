@@ -32,11 +32,11 @@
         "locator": "Section Four, subsection C, page thirty, footnote eleven",
         "path": "README.md",
         "prior_credit": "Ian George and Marco Tomamichel posed the conjecture in the footnote. The same paper defines the arithmetic maximal correlation coefficient and proves tensorization for the linear coefficients from power functions, including the geometric coefficient.",
-        "revision": "78912b271ade1e6e0d80e46f2ae564d801eda2fd",
-        "sha256": "882df844fc58d5db79b2f8d8c5dfe6f0cfef7579ac11ccfa0cc6d5ade4eaf77c"
+        "revision": "db0849d7569338414a85b6a59d21432716fa545f",
+        "sha256": "de0a28e9825722b91b040064dc188381d4f5d227e6eb7899339a6187fb86622e"
       },
       "state": "preparing",
-      "target_digest": "2b5f5e7cfeaf07b3b548a841ed54622fa09581469e797bc668f485bb6a0b04a7"
+      "target_digest": "583f6d32ded566e1ba27f6a5fcdba1be1ec93e3ef947055fc70029d642fdee48"
     }
   }
 }
