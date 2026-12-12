@@ -24,6 +24,30 @@
           "value": "该猜想询问合并两份独立的双体量子态后，算术最大相关系数是否可能与两个因子系数中的较大值不同。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one excludes zero dimensional factors. Singular states and marginals remain admissible. The arithmetic perspective is defined at zero eigenvalues, and the real supremum assigns zero to an empty feasible set, consistent with the product state case of Theorem Thirty-Five.",
+        "correspondence": {
+          "conclusion": "There exist two such states whose arithmetic maximal correlation on the product, grouped by party, differs from the larger factor coefficient. Local partial traces give the corresponding weak lower bound by Theorem Twenty-Six.",
+          "correspondence": "Natural dimensions produce finite orthonormal coordinate types. The joint entry multiplies the entries of the two factors with the correct party order. The final comparison is inequality to the maximum of the two separate suprema.",
+          "definitions": "Definition Twenty-Four and Equation Fifty-Four use Hermitian observables and the modulus of a joint trace. Definition Six and Equations Ten, Fourteen, and Fifteen give the arithmetic form, and Proposition Seventeen supplies the ordinary trace centering identities.",
+          "hypotheses": "Four finite dimensional complex systems can vary independently. Each of the two bipartite matrices is positive semidefinite with trace one. A tensor product supplies the source independence condition.",
+          "reviewer": "site-review-y0gXC6x8HLk6VqdsK4igrFcbZ3uk93r1UG_jc-X6AaQ",
+          "scope": "The footnote concerns two arbitrary factors at arbitrary coefficient values. The first question on page sixty-six concerns a single state at the unit geometric endpoint. The second concerns an infinite sequence of positive tensor powers of a single state.",
+          "source_statement": "Section Four, subsection C, defines tensorization by the maximum rule for two independent factors. Footnote eleven conjectures failure of that rule for the arithmetic maximal correlation coefficient identified in its preceding paragraph."
+        },
+        "dependencies": "The frozen statement uses Mathlib matrix and real order operations with the ComplexOrder scope enabled for the positive semidefinite predicates. Its correspondence comes from the cited paper and the definitions in this target.",
+        "domains": "Each local system is a finite dimensional complex space represented in an orthonormal basis. The two input states and their local observables are complex matrices. The feasible objective values are real moduli.",
+        "evidence": {
+          "audit_sha256": "8d581b33231c6b07ee9fa80ab6b0715ffba4e634afc089f5b1a89f14fece71c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d058b542de79649b2f67516148d885843b68cfe6a40f0663a957c1a7aa41df8"
+        },
+        "nonvacuity": "Density matrices exist in every positive dimension. A qubit with maximally mixed marginal admits centered diagonal Hermitian observables of unit variance. That makes the coefficient optimization meaningful, while the conjecture also requires a strict separation of attainable coefficient values.",
+        "preparer": "site-publication-db0849d7569338414a85b6a59d21432716fa545f",
+        "reviewer": "site-review-y0gXC6x8HLk6VqdsK4igrFcbZ3uk93r1UG_jc-X6AaQ",
+        "source_sha256": "de0a28e9825722b91b040064dc188381d4f5d227e6eb7899339a6187fb86622e",
+        "target_digest": "583f6d32ded566e1ba27f6a5fcdba1be1ec93e3ef947055fc70029d642fdee48"
+      },
       "source": {
         "authors": [
           "Ian George",
@@ -35,7 +59,7 @@
         "revision": "db0849d7569338414a85b6a59d21432716fa545f",
         "sha256": "de0a28e9825722b91b040064dc188381d4f5d227e6eb7899339a6187fb86622e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "583f6d32ded566e1ba27f6a5fcdba1be1ec93e3ef947055fc70029d642fdee48"
     }
   }

@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist finite-dimensional complex Hilbert spaces $A,B,A',B'$",
+      "id": "finite-systems",
+      "lean_fragment": "∃ (dA dB dA2 dB2 : ℕ)\n    (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n    (σ : Matrix (Fin dA2 × Fin dB2) (Fin dA2 × Fin dB2) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum state is a positive semidefinite operator of trace one.",
+      "id": "density-states",
+      "lean_fragment": "ρ.PosSemidef ∧ ρ.trace = 1 ∧ σ.PosSemidef ∧ σ.trace = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the product state, the first party holds $A\\otimes A'$ and the second holds $B\\otimes B'$.",
+      "id": "party-order",
+      "lean_fragment": "let joint : Matrix ((Fin dA × Fin dA2) × (Fin dB × Fin dB2))\n        ((Fin dA × Fin dA2) × (Fin dB × Fin dB2)) ℂ :=\n      Matrix.of fun i j =>\n        ρ (i.1.1, i.2.1) (j.1.1, j.2.1) * σ (i.1.2, i.2.2) (j.1.2, j.2.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "state $\\tau_{UV}$, write $\\tau_U=\\operatorname{Tr}_V(\\tau_{UV})$ and $\\tau_V=\\operatorname{Tr}_U(\\tau_{UV})$ for its partial traces.",
+      "id": "partial-traces",
+      "lean_fragment": "let marginalA : Matrix a a ℂ := Matrix.of fun i j =>\n      Finset.univ.sum (fun k : b => state (i, k) (j, k))\n    let marginalB : Matrix b b ℂ := Matrix.of fun k l =>\n      Finset.univ.sum (fun i : a => state (i, k) (i, l))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nJ_{\\mathrm{AM},\\omega}(Z)=\\tfrac12(\\omega Z+Z\\omega).\n$$",
+      "id": "arithmetic-map",
+      "lean_fragment": "let arithmeticQuadraticForm := fun {n : Type} [Fintype n] (marginal X : Matrix n n ℂ) =>\n    (Matrix.conjTranspose X * ((1 / 2 : ℂ) • (marginal * X + X * marginal))).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient $\\mu_{\\mathrm{AM}}(U:V)_\\tau$ is the supremum of $\\bigl|\\operatorname{Tr}((X\\otimes Y^*)\\tau_{UV})\\bigr|$ over Hermitian $X$ on $U$ and $Y$ on $V$ satisfying",
+      "id": "observable-domain-and-objective",
+      "lean_fragment": "sSup {r : ℝ | ∃ (X : Matrix a a ℂ) (Y : Matrix b b ℂ),\n      X.IsHermitian ∧ Y.IsHermitian ∧\n      (marginalA * X).trace = 0 ∧ (marginalB * Y).trace = 0 ∧\n      arithmeticQuadraticForm marginalA X = 1 ∧ arithmeticQuadraticForm marginalB Y = 1 ∧\n      r = ‖(Matrix.kroneckerMap (· * ·) X (Matrix.conjTranspose Y) * state).trace‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}(\\tau_U X)&=\\operatorname{Tr}(\\tau_V Y)=0,\\\\",
+      "id": "zero-means",
+      "lean_fragment": "(marginalA * X).trace = 0 ∧ (marginalB * Y).trace = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Tr}\\bigl(X^*J_{\\mathrm{AM},\\tau_U}(X)\\bigr)\n&=\\operatorname{Tr}\\bigl(Y^*J_{\\mathrm{AM},\\tau_V}(Y)\\bigr)=1.",
+      "id": "unit-quadratic-forms",
+      "lean_fragment": "arithmeticQuadraticForm marginalA X = 1 ∧ arithmeticQuadraticForm marginalB Y = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient is zero when the feasible set is empty.",
+      "id": "empty-feasible-set",
+      "lean_fragment": "sSup {r : ℝ | ∃ (X : Matrix a a ℂ) (Y : Matrix b b ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist finite-dimensional complex Hilbert spaces $A,B,A',B'$ and bipartite quantum states $\\rho_{AB}$ and $\\sigma_{A'B'}$ such that\n$$\n\\mu_{\\mathrm{AM}}(AA':BB')_{\\rho\\otimes\\sigma}\n\\ne\n\\max\\bigl\\{\\mu_{\\mathrm{AM}}(A:B)_\\rho,\\ \\mu_{\\mathrm{AM}}(A':B')_\\sigma\\bigr\\}?\n$$",
+      "id": "failure-of-tensorization",
+      "lean_fragment": "muAM (Fin dA × Fin dA2) (Fin dB × Fin dB2) joint ≠\n        max (muAM (Fin dA) (Fin dB) ρ) (muAM (Fin dA2) (Fin dB2) σ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db0849d7569338414a85b6a59d21432716fa545f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the conjecture as the existence of two finite dimensional bipartite quantum states whose arithmetic maximal correlation after grouping the product by party differs from the larger of their individual coefficients.",
+      "credit": "Ian George and Marco Tomamichel define arithmetic maximal correlation through Hermitian local observables and pose the conjecture in footnote eleven of their paper. Their paper proves tensorization for the linear coefficients induced by power functions, a family that includes the geometric coefficient.",
+      "motivation": "An arithmetic maximal correlation coefficient of one characterizes exact extraction of a nontrivial shared bit by local operations on a single copy. The conjecture asks whether combining two independent bipartite states can increase the coefficient above the larger of their separate coefficients.",
+      "statement": "Do there exist finite-dimensional complex Hilbert spaces $A,B,A',B'$ and bipartite quantum states $\\rho_{AB}$ and $\\sigma_{A'B'}$ such that\n$$\n\\mu_{\\mathrm{AM}}(AA':BB')_{\\rho\\otimes\\sigma}\n\\ne\n\\max\\bigl\\{\\mu_{\\mathrm{AM}}(A:B)_\\rho,\\ \\mu_{\\mathrm{AM}}(A':B')_\\sigma\\bigr\\}?\n$$\nIn the product state, the first party holds $A\\otimes A'$ and the second holds $B\\otimes B'$.",
+      "title": "Arithmetic quantum maximal correlation tensorization conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题将猜想写成存在性陈述。两份有限维双体量子态各自取值，张量积按双方重排，所得算术最大相关系数与两个因子系数的较大值不同。",
+      "credit": "Ian George 与 Marco Tomamichel 用局部厄米观测量定义算术最大相关系数，并在论文脚注十一提出这一猜想。他们证明幂函数诱导的线性相关系数满足张量化，这一族系数包含几何最大相关系数。",
+      "motivation": "算术最大相关系数达到一，刻画双方能否通过局部操作从单份量子态精确提取一个非平凡的共享比特。作者猜想合并两份独立的双体态后，该系数可能超过两份态各自系数中的较大值。",
+      "statement": "是否存在有限维复希尔伯特空间 $A,B,A',B'$ 及双体量子态 $\\rho_{AB}$ 和 $\\sigma_{A'B'}$，使下式成立？\n$$\n\\mu_{\\mathrm{AM}}(AA':BB')_{\\rho\\otimes\\sigma}\n\\ne\n\\max\\bigl\\{\\mu_{\\mathrm{AM}}(A:B)_\\rho,\\ \\mu_{\\mathrm{AM}}(A':B')_\\sigma\\bigr\\}\n$$\n在张量积态中，第一方持有 $A\\otimes A'$，第二方持有 $B\\otimes B'$。",
+      "title": "算术量子最大相关系数的张量化猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200714-0B86-ArithmeticQuantumMaximalCorrelationTensorization",
+  "review_scope": {
+    "boundary_cases": "Trace one excludes zero dimensional factors. Singular states and marginals remain admissible. The arithmetic perspective is defined at zero eigenvalues, and the real supremum assigns zero to an empty feasible set, consistent with the product state case of Theorem Thirty-Five.",
+    "correspondence": {
+      "conclusion": "There exist two such states whose arithmetic maximal correlation on the product, grouped by party, differs from the larger factor coefficient. Local partial traces give the corresponding weak lower bound by Theorem Twenty-Six.",
+      "correspondence": "Natural dimensions produce finite orthonormal coordinate types. The joint entry multiplies the entries of the two factors with the correct party order. The final comparison is inequality to the maximum of the two separate suprema.",
+      "definitions": "Definition Twenty-Four and Equation Fifty-Four use Hermitian observables and the modulus of a joint trace. Definition Six and Equations Ten, Fourteen, and Fifteen give the arithmetic form, and Proposition Seventeen supplies the ordinary trace centering identities.",
+      "hypotheses": "Four finite dimensional complex systems can vary independently. Each of the two bipartite matrices is positive semidefinite with trace one. A tensor product supplies the source independence condition.",
+      "reviewer": "site-review-y0gXC6x8HLk6VqdsK4igrFcbZ3uk93r1UG_jc-X6AaQ",
+      "scope": "The footnote concerns two arbitrary factors at arbitrary coefficient values. The first question on page sixty-six concerns a single state at the unit geometric endpoint. The second concerns an infinite sequence of positive tensor powers of a single state.",
+      "source_statement": "Section Four, subsection C, defines tensorization by the maximum rule for two independent factors. Footnote eleven conjectures failure of that rule for the arithmetic maximal correlation coefficient identified in its preceding paragraph."
+    },
+    "dependencies": "The frozen statement uses Mathlib matrix and real order operations with the ComplexOrder scope enabled for the positive semidefinite predicates. Its correspondence comes from the cited paper and the definitions in this target.",
+    "domains": "Each local system is a finite dimensional complex space represented in an orthonormal basis. The two input states and their local observables are complex matrices. The feasible objective values are real moduli.",
+    "nonvacuity": "Density matrices exist in every positive dimension. A qubit with maximally mixed marginal admits centered diagonal Hermitian observables of unit variance. That makes the coefficient optimization meaningful, while the conjecture also requires a strict separation of attainable coefficient values.",
+    "preparer": "site-publication-db0849d7569338414a85b6a59d21432716fa545f",
+    "reviewer": "site-review-y0gXC6x8HLk6VqdsK4igrFcbZ3uk93r1UG_jc-X6AaQ",
+    "source_sha256": "de0a28e9825722b91b040064dc188381d4f5d227e6eb7899339a6187fb86622e",
+    "target_digest": "583f6d32ded566e1ba27f6a5fcdba1be1ec93e3ef947055fc70029d642fdee48"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ian George",
+      "Marco Tomamichel"
+    ],
+    "locator": "Section Four, subsection C, page thirty, footnote eleven",
+    "path": "README.md",
+    "prior_credit": "Ian George and Marco Tomamichel posed the conjecture in the footnote. The same paper defines the arithmetic maximal correlation coefficient and proves tensorization for the linear coefficients from power functions, including the geometric coefficient.",
+    "revision": "db0849d7569338414a85b6a59d21432716fa545f",
+    "sha256": "de0a28e9825722b91b040064dc188381d4f5d227e6eb7899339a6187fb86622e"
+  },
+  "source_digest": "de0a28e9825722b91b040064dc188381d4f5d227e6eb7899339a6187fb86622e",
+  "sources": {
+    "README.md": {
+      "sha256": "de0a28e9825722b91b040064dc188381d4f5d227e6eb7899339a6187fb86622e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let arithmeticQuadraticForm := fun {n : Type} [Fintype n] (marginal X : Matrix n n ℂ) =>\n    (Matrix.conjTranspose X * ((1 / 2 : ℂ) • (marginal * X + X * marginal))).trace\n  let muAM := fun (a b : Type) [Fintype a] [Fintype b]\n      (state : Matrix (a × b) (a × b) ℂ) =>\n    let marginalA : Matrix a a ℂ := Matrix.of fun i j =>\n      Finset.univ.sum (fun k : b => state (i, k) (j, k))\n    let marginalB : Matrix b b ℂ := Matrix.of fun k l =>\n      Finset.univ.sum (fun i : a => state (i, k) (i, l))\n    sSup {r : ℝ | ∃ (X : Matrix a a ℂ) (Y : Matrix b b ℂ),\n      X.IsHermitian ∧ Y.IsHermitian ∧\n      (marginalA * X).trace = 0 ∧ (marginalB * Y).trace = 0 ∧\n      arithmeticQuadraticForm marginalA X = 1 ∧ arithmeticQuadraticForm marginalB Y = 1 ∧\n      r = ‖(Matrix.kroneckerMap (· * ·) X (Matrix.conjTranspose Y) * state).trace‖}\n  ∃ (dA dB dA2 dB2 : ℕ)\n    (ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n    (σ : Matrix (Fin dA2 × Fin dB2) (Fin dA2 × Fin dB2) ℂ),\n    let joint : Matrix ((Fin dA × Fin dA2) × (Fin dB × Fin dB2))\n        ((Fin dA × Fin dA2) × (Fin dB × Fin dB2)) ℂ :=\n      Matrix.of fun i j =>\n        ρ (i.1.1, i.2.1) (j.1.1, j.2.1) * σ (i.1.2, i.2.2) (j.1.2, j.2.2)\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧ σ.PosSemidef ∧ σ.trace = 1 ∧\n      muAM (Fin dA × Fin dA2) (Fin dB × Fin dB2) joint ≠\n        max (muAM (Fin dA) (Fin dB) ρ) (muAM (Fin dA2) (Fin dB2) σ)\n",
+    "state": "preparing",
+    "target_digest": "583f6d32ded566e1ba27f6a5fcdba1be1ec93e3ef947055fc70029d642fdee48"
+  },
+  "target_id": "proposition"
+}
