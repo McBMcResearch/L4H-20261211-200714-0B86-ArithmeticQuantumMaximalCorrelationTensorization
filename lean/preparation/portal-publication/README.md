@@ -37,3 +37,23 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \end{aligned}
     $$
     The coefficient is zero when the feasible set is empty.
+
+## Source attribution
+
+Authors: Ian George, Marco Tomamichel
+
+Location: Section Four, subsection C, page thirty, footnote eleven
+
+Ian George and Marco Tomamichel posed the conjecture in the footnote. The same paper defines the arithmetic maximal correlation coefficient and proves tensorization for the linear coefficients from power functions, including the geometric coefficient.
+
+Previous manuscript commit: `78912b271ade1e6e0d80e46f2ae564d801eda2fd`
+
+## 中文题面
+
+是否存在有限维复希尔伯特空间 $A,B,A',B'$ 及双体量子态 $\rho_{AB}$ 和 $\sigma_{A'B'}$，使下式成立？
+$$
+\mu_{\mathrm{AM}}(AA':BB')_{\rho\otimes\sigma}
+\ne
+\max\bigl\{\mu_{\mathrm{AM}}(A:B)_\rho,\ \mu_{\mathrm{AM}}(A':B')_\sigma\bigr\}
+$$
+在张量积态中，第一方持有 $A\otimes A'$，第二方持有 $B\otimes B'$。

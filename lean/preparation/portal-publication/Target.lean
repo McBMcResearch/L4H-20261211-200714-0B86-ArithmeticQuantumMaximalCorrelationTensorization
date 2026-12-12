@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped ComplexOrder
+
 def wishpool_target_prop : Prop :=
   let arithmeticQuadraticForm := fun {n : Type} [Fintype n] (marginal X : Matrix n n ℂ) =>
     (Matrix.conjTranspose X * ((1 / 2 : ℂ) • (marginal * X + X * marginal))).trace
