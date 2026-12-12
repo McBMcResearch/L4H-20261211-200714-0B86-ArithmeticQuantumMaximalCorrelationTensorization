@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero local dimension makes the corresponding product index empty and its state trace zero, excluding that witness.",
+      "clause": "finite-systems",
+      "conclusion": "The candidate witnesses range over two finite bipartite spaces with any dimensions allowed by a density state.",
+      "definitions": "An orthonormal basis identifies every finite dimensional complex Hilbert space with a complex coordinate space indexed by its dimension.",
+      "dependencies": "Finite coordinate types and their products supply the finite matrix operations from Mathlib.",
+      "hypotheses": "The two ensuing trace-one constraints hold on the products of the respective coordinate spaces.",
+      "nonvacuity": "All four dimensions can be two, and each corresponding bipartite space admits a trace-one positive matrix.",
+      "quantifiers": "The existential binder gives each of the four local dimensions an independent natural number.",
+      "scope_and_credit": "The finite complex setting is specified in subsection Two A and applies to the authors’ arbitrary tensor factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient states are admitted by semidefiniteness, while a trace-one matrix cannot be the zero operator.",
+      "clause": "density-states",
+      "conclusion": "These conjuncts make both arguments of the coefficient valid quantum states in the sense of the paper.",
+      "definitions": "A density state is represented by a positive semidefinite complex matrix whose ordinary trace equals one.",
+      "dependencies": "The ComplexOrder scope is enabled before the proposition and supplies the complex order used by matrix positivity.",
+      "hypotheses": "The four conjuncts explicitly enforce positivity and trace one for each input state.",
+      "nonvacuity": "The identity divided by the product dimension and rank-one orthogonal projections provide valid density matrices.",
+      "quantifiers": "Each witness includes two separately chosen matrices, and the density conditions apply independently to both.",
+      "scope_and_credit": "The state constraints are the density state domain used in the original paper and are shared by all three coefficient evaluations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index permutation remains valid for one dimensional factors and singular states. Tensoring and the permutation preserve positivity and trace one.",
+      "clause": "party-order",
+      "conclusion": "The resulting square matrix has the grouped carriers prescribed for the arithmetic coefficient of the joint state.",
+      "definitions": "Each matrix entry multiplies the corresponding first-state and second-state entries after selecting their local coordinates.",
+      "dependencies": "Product projections and the entrywise matrix constructor implement the permutation. Positivity and unit trace of the product follow from those of the factors.",
+      "hypotheses": "The tensor operation uses the two independently supplied density states and therefore represents the independent product addressed in the subsection.",
+      "nonvacuity": "For positive local dimensions the grouped coordinate product is nonempty and the tensor of the density states has trace one.",
+      "quantifiers": "Each row and column index on the first grouped party contains one coordinate from each of the two factors, and the second party has the same arrangement.",
+      "scope_and_credit": "The paper identifies the first systems of both factors as one party and the second systems of both factors as the other.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sums require finite index types and work with singular marginals, including a one dimensional marginal.",
+      "clause": "partial-traces",
+      "conclusion": "The two resulting marginal matrices supply the corresponding state argument for centering and for unit normalization.",
+      "definitions": "The first sum shares the second coordinate between row and column. The second sum shares the first coordinate.",
+      "dependencies": "The finite sums express both partial traces directly in product coordinates.",
+      "hypotheses": "The same formulas apply to each input density state and to the joint matrix in its grouped party order.",
+      "nonvacuity": "For a normalized product state, tracing out a factor multiplies the other factor by the removed factor’s trace, which is one.",
+      "quantifiers": "For every pair of local row and column indices, the marginal entry sums over all indices of the complementary subsystem.",
+      "scope_and_credit": "The marginal notation in Definition Twenty-Four determines the state used for each party’s local constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half-sum formula is defined at singular marginals and preserves the weights on directions with one nonzero eigenvalue.",
+      "clause": "arithmetic-map",
+      "conclusion": "The trace pairs the conjugate transpose of the observable with the arithmetic map applied to that observable, as in Equation Fifteen.",
+      "definitions": "The arithmetic function has perspective equal to half the sum of the two eigenvalues. Definition Six then yields half the sum of left and right multiplication by the marginal.",
+      "dependencies": "Matrix multiplication, complex scalar multiplication, conjugate transpose, and trace express the Hilbert–Schmidt pairing.",
+      "hypotheses": "The marginal is positive semidefinite and may have zero eigenvalues. The perspective conventions extend the same arithmetic formula there.",
+      "nonvacuity": "At a maximally mixed marginal on a qubit, a diagonal Hermitian observable with entries one and minus one has arithmetic quadratic form one.",
+      "quantifiers": "The quadratic form applies to each candidate observable and to the corresponding marginal in every coefficient evaluation.",
+      "scope_and_credit": "Pages nine and ten specify the arithmetic function and the associated map. This target evaluates that arithmetic specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For Hermitian operators the arithmetic quadratic form is the state expectation of their squares. State Cauchy–Schwarz removes its zero directions from the joint pairing and bounds all feasible values by one.",
+      "clause": "observable-domain-and-objective",
+      "conclusion": "The real supremum of exactly these values expresses Definition Twenty-Four. In a nonempty finite dimensional feasible set the maximum is attained after quotienting the zero directions.",
+      "definitions": "The objective is the real modulus of the trace of their Kronecker product times the state, with conjugate transpose on the second observable.",
+      "dependencies": "The objective uses the Kronecker product, ordinary complex trace and complex norm. The real supremum uses the resulting bounded values.",
+      "hypotheses": "Both local operators must be Hermitian and satisfy their own centering and unit arithmetic quadratic form conditions.",
+      "nonvacuity": "On two maximally mixed qubit marginals the centered diagonal operators give a feasible pair, so the value set can be nonempty.",
+      "quantifiers": "Within each coefficient, the set contains the attained real values as both local observable matrices range over every feasible pair.",
+      "scope_and_credit": "This is the Hermitian coefficient in Definition Twenty-Four, whose admissible pairs are Hermitian as stated just after Equation Fifty-Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace identities remain defined for rank-deficient marginals and involve no inverse of a density matrix.",
+      "clause": "zero-means",
+      "conclusion": "Both local expectations vanish exactly, giving the two centered observables required by Equation Fifty-Four.",
+      "definitions": "Proposition Seventeen identifies the expectation with the trace of the marginal times its observable.",
+      "dependencies": "The traces of the two finite matrix products implement the expectation constraints directly.",
+      "hypotheses": "Each equality uses the corresponding local marginal from the same state that supplies the joint objective.",
+      "nonvacuity": "A diagonal observable with opposite diagonal entries has zero trace expectation at a maximally mixed qubit.",
+      "quantifiers": "Each candidate pair must satisfy two simultaneous equalities, one for each local matrix separately.",
+      "scope_and_credit": "The centering conditions come from Proposition Seventeen and the linear conditions in Definition Twenty-Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Null directions of the quadratic form contribute zero to the joint pairing. Only directions of positive quadratic form can be scaled to unit value.",
+      "clause": "unit-quadratic-forms",
+      "conclusion": "The two equalities to one implement the exact arithmetic normalization and agree with unit variance for centered observables.",
+      "definitions": "The arithmetic quadratic form is the Hilbert–Schmidt trace of the conjugate transpose of an observable times its arithmetic mean image.",
+      "dependencies": "The single local quadratic form implements the Hilbert–Schmidt pairing and is called once for each marginal.",
+      "hypotheses": "Both marginal arguments are taken from the evaluated state, and the pair also obeys Hermitian symmetry and zero means.",
+      "nonvacuity": "A centered diagonal observable at the maximally mixed qubit already has unit arithmetic quadratic form.",
+      "quantifiers": "Both observables have to satisfy their own unit quadratic form constraint in the same feasible pair.",
+      "scope_and_credit": "The norm constraints are those of Equation Fifty-Four together with the pairing of Equation Fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one dimensional case has a well-defined coefficient, and the separate trace condition rules out zero dimensional density state inputs.",
+      "clause": "empty-feasible-set",
+      "conclusion": "That vanishing excludes unit normalization, so the coefficient is zero by the manuscript convention, consistent with independence in Theorem Thirty-Five.",
+      "definitions": "Lean uses the real least-upper-bound operation, whose value for the empty set is zero.",
+      "dependencies": "The empty case follows from the real supremum convention, and the arithmetic spectral weights need no inverse.",
+      "hypotheses": "On a one dimensional local system, trace-one normalization forces any centered scalar observable to vanish.",
+      "nonvacuity": "For two qubit carriers with maximally mixed marginals the same definition has feasible observables of unit form.",
+      "quantifiers": "The real supremum is taken for every state argument, including a state admitting no feasible observable pair.",
+      "scope_and_credit": "The manuscript makes the empty case convention explicit, consistent with the zero value for independent states in Theorem Thirty-Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes singular states and one dimensional systems through the same coefficient convention as the individual definitions.",
+      "clause": "failure-of-tensorization",
+      "conclusion": "The comparison is inequality to the maximum. Local partial traces and Theorem Twenty-Six make any unequal joint value strictly larger.",
+      "definitions": "It compares the coefficient of the tensor product grouped by party with the real maximum of the two separate arithmetic coefficients.",
+      "dependencies": "The formal comparison uses the three applications of the same Hermitian coefficient definition and real maximum.",
+      "hypotheses": "The candidate states independently satisfy their respective positivity and trace-one conditions.",
+      "nonvacuity": "The existence of density states and feasible observables leaves the inequality as a separate substantive condition on any proposed witness.",
+      "quantifiers": "The statement asks for the existence of two states and four local dimensions witnessing failure of the universal tensor product rule.",
+      "scope_and_credit": "George and Tomamichel pose this general two-factor conjecture in footnote eleven. Page sixty-six separately poses the unit endpoint and tensor power limit questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d058b542de79649b2f67516148d885843b68cfe6a40f0663a957c1a7aa41df8",
+  "repository": "lean4human/L4H-20261211-200714-0B86-ArithmeticQuantumMaximalCorrelationTensorization",
+  "reviewer_operation": "site-review-y0gXC6x8HLk6VqdsK4igrFcbZ3uk93r1UG_jc-X6AaQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Footnote eleven of Section Four, subsection C, conjectures that arithmetic maximal correlation fails to tensorize. Its antecedent is the arithmetic coefficient discussed in the preceding paragraph, and the opening paragraph fixes the maximum rule for two independent factors. The frozen manuscript and Lean target preserve the four freely chosen finite complex local systems, both positive trace-one density states and their product in party order. They preserve both partial traces, the arithmetic half-sum map, the Hermitian local optimization, the two zero means, the two unit quadratic forms, the absolute joint trace and the empty-set convention. Together these clauses express the existence of a failure of equality for one product of two arbitrary states. The two questions on page sixty-six concern the unit geometric endpoint and the limit on powers of one state and have their own original formulations.",
+  "source_digest": "de0a28e9825722b91b040064dc188381d4f5d227e6eb7899339a6187fb86622e",
+  "target_id": "proposition"
+}
